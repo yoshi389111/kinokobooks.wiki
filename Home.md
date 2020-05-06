@@ -2,6 +2,7 @@
 
 ## メモ
 
+* [[コミット絵文字|memo_commit_emoji]]
 * [[校正メモ|memo_proofreading]]
 * [[表紙作成メモ|memo_cover_image]]
 * [[OGP イメージ作成メモ|memo_ogp_image]]
