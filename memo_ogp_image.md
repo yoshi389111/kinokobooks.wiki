@@ -32,6 +32,8 @@ convert -size 1200x840 tile:granite: \
 
 ## 5 冊版の作成手順
 
+`soft.png` と `mngr.png` の位置が少し内側に寄っているので注意。
+
 ```
 convert -size 1200x840 tile:granite: \
   "(" game1.png -resize 211x337 -repage +248+208 ")" \
