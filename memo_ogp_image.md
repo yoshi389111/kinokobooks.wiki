@@ -21,9 +21,9 @@ ImageMagick を使用
 
 ```
 convert -size 1200x840 tile:granite: \
-  "(" soft.png -resize 281x450 -repage +318+170 ")" \
+  "(" soft.png -resize 281x450 -repage +272+170 ")" \
   "(" +clone -background black  -shadow 100x3+0+0 ")" +swap \
-  "(" mngr.png -resize 281x450 -repage +600+170 ")" \
+  "(" mngr.png -resize 281x450 -repage +646+170 ")" \
   "(" +clone -background black  -shadow 100x3+0+0 ")" +swap \
   "(" prog.png -resize 375x600 -repage +412+120 ")" \
   "(" +clone -background black  -shadow 100x3+0+0 ")" +swap \
