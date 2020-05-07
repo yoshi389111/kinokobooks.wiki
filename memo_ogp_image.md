@@ -48,3 +48,39 @@ convert -size 1200x840 tile:granite: \
   "(" +clone -background black  -shadow 100x3+0+0 ")" +swap \
   -layers merge out.png
 ```
+
+## GitHub の OGP
+
+なぜか GitHub の OGP は 1280×640 らしい
+
+サイズを 1280x640 にして、Xを +40 、 Y を -100 する。
+
+```
+#!/bin/bash
+
+# required ImageMagick
+# sudo apt install imagemagick
+
+cd $(dirname $0)
+cd ../docs/images
+
+export LANG="ja_JP.UTF-8"
+
+BASEDIR="../../src"
+
+# usage: create_ogp_image top.png left.png right.png output.png
+function create_ogp_image() {
+    convert -size 1280x640 tile:granite: \
+        "(" "$2" -resize 281x450 -repage +312+70 ")" \
+        "(" +clone -background black  -shadow 100x3+0+0 ")" +swap \
+        "(" "$3" -resize 281x450 -repage +686+70 ")" \
+        "(" +clone -background black  -shadow 100x3+0+0 ")" +swap \
+        "(" "$1" -resize 375x600 -repage +452+20 ")" \
+        "(" +clone -background black  -shadow 100x3+0+0 ")" +swap \
+        -layers merge "$4"
+}
+
+create_ogp_image "$BASEDIR/prog/prog.png" "$BASEDIR/soft/soft.png" "$BASEDIR/mngr/mngr.png" prog97_ghogp.png
+```
+
+できた画像をリポジトリの settings からアップロードする
